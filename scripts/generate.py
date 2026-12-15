@@ -105,6 +105,8 @@ CATEGORY_RULES = [
 
 
 def parse_raw():
+    """解析原始清单。当前格式：来源 / 名称 / 应用版本 (插件版本) / 英文简介。
+    兼容旧格式：来源 / 名称 / [星标] / 版本 / 英文简介。"""
     if not RAW.exists():
         sys.exit(f"缺少原始清单文件：{RAW}")
     text = RAW.read_text(encoding="utf-8")
@@ -116,15 +118,22 @@ def parse_raw():
             errors.append((idx, lines))
             continue
         source, name = lines[0], lines[1]
-        if len(lines) == 5:
+        if len(lines) == 5:  # 旧格式（含星标）
             if not lines[2].isdigit():
                 errors.append((idx, lines))
                 continue
-            stars, version, blurb = int(lines[2]), lines[3], lines[4]
+            version, blurb = lines[3], lines[4]
+            m = re.match(r"^(.*?)\s*\(([^()]*)\)\s*$", version)
+            app_ver, plugin_ver = (m.group(1).strip(), m.group(2).strip()) if m else (version, "")
         else:
-            stars, version, blurb = None, lines[2], lines[3]
+            m = re.match(r"^(.*?)\s*\(([^()]*)\)\s*$", lines[2])
+            if m:  # 新格式：应用版本 (插件版本)
+                app_ver, plugin_ver = m.group(1).strip(), m.group(2).strip()
+            else:  # 旧格式（无星标）
+                app_ver, plugin_ver = lines[2], ""
+            blurb = lines[3]
         apps.append({"id": len(apps) + 1, "name": name, "source": source,
-                     "stars": stars, "version": version, "blurb": blurb})
+                     "app_version": app_ver, "plugin_version": plugin_ver, "blurb": blurb})
     if errors:
         print(f"[警告] 跳过 {len(errors)} 个格式异常的条目：{errors[:3]}", file=sys.stderr)
     return apps
@@ -162,11 +171,11 @@ def merge():
     trans = json.loads(TRANS.read_text(encoding="utf-8")) if TRANS.exists() else []
     exact, by_name = {}, {}
     for t in trans:
-        exact.setdefault((t.get("name"), t.get("source"), t.get("version")), t)
+        exact.setdefault((t.get("name"), t.get("source")), t)
         by_name.setdefault(t.get("name"), t)
     result, new_apps = [], []
     for a in apps:
-        t = exact.get((a["name"], a["source"], a["version"])) or by_name.get(a["name"])
+        t = exact.get((a["name"], a["source"])) or by_name.get(a["name"])
         if t:
             a.update({k: v for k, v in t.items() if k not in ("name", "source", "version")})
         else:
@@ -339,8 +348,8 @@ details.orig p{margin:6px 0 0;color:var(--muted);font-size:12px;word-break:break
       <div><span class="pill community">community</span> 社区应用，由社区维护，数量最多。</div>
       <div><span class="pill stable">stable</span> 官方稳定版通道，通常更强调稳定性。</div>
       <div><span class="pill enterprise">enterprise</span> 企业版，需确认授权与使用条款。</div>
-      <div><b>★ 星标</b> 上游项目热度参考，不等于质量或易用性。</div>
-      <div><b>版本</b> 为清单收录的插件版本，不代表上游软件版本。</div>
+      <div><b>应用版本</b> 上游软件版本，如 26.12.0、latest。</div>
+      <div><b>应用版本 (插件版本)</b> 括号内为清单收录的插件版本，二者分别展示。</div>
       <div><b>难度 / 资源</b> 为部署上手难度与资源占用的粗略估计。</div>
       <div><b>原始简介</b> 展开可查看清单提供的英文原文，便于核对。</div>
       <div><b>同名条目</b> 来源或版本不同（如 Syncthing、Nextcloud），会分别展示。</div>
@@ -350,7 +359,7 @@ details.orig p{margin:6px 0 0;color:var(--muted);font-size:12px;word-break:break
   <section class="panel" id="overview">
     <h2>分类速览（点击分类可直接筛选）</h2>
     <table class="overview">
-      <thead><tr><th>分类</th><th>数量</th><th>代表应用（按星标）</th></tr></thead>
+      <thead><tr><th>分类</th><th>数量</th><th>代表应用</th></tr></thead>
       <tbody id="ovbody"></tbody>
     </table>
   </section>
@@ -365,7 +374,7 @@ details.orig p{margin:6px 0 0;color:var(--muted);font-size:12px;word-break:break
         <select id="source"><option value="">全部来源</option><option value="community">community 社区</option><option value="stable">stable 稳定版</option><option value="enterprise">enterprise 企业版</option></select>
         <select id="diff"><option value="">全部难度</option><option value="低">难度：低</option><option value="中">难度：中</option><option value="高">难度：高</option></select>
         <select id="res"><option value="">全部资源</option><option value="轻">资源：轻</option><option value="中">资源：中</option><option value="重">资源：重</option></select>
-        <select id="sort"><option value="hot">按热度排序</option><option value="name">按名称排序</option><option value="cat">按分类排序</option><option value="diff">按上手难度排序</option></select>
+        <select id="sort"><option value="name">按名称排序</option><option value="cat">按分类排序</option><option value="diff">按上手难度排序</option><option value="app">按应用版本排序</option></select>
         <button type="button" onclick="window.print()">打印 / 导出 PDF</button>
       </div>
       <div class="tb-row">
@@ -395,7 +404,7 @@ const dups = {};
 DATA.forEach(a=>{dups[a.name]=(dups[a.name]||0)+1});
 const $ = id=>document.getElementById(id);
 const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const state = {q:'',cat:'',source:'',diff:'',res:'',sort:'hot'};
+const state = {q:'',cat:'',source:'',diff:'',res:'',sort:'name'};
 let selected = new Set(JSON.parse(localStorage.getItem('nas-app-selected')||'[]'));
 
 function renderStats(){
@@ -410,8 +419,8 @@ function renderChips(){
 function renderOverview(){
   const rows = CATS.map(c=>{
     const list=DATA.filter(a=>a.category===c);
-    const top=list.slice().sort((a,b)=>(b.stars||0)-(a.stars||0))[0];
-    return `<tr data-cat="${esc(c)}"><td><b>${esc(c)}</b></td><td class="n">${list.length}</td><td class="rep">${esc(top.name)}</td></tr>`;
+    const top=list[0];
+    return `<tr data-cat="${esc(c)}"><td><b>${esc(c)}</b></td><td class="n">${list.length}</td><td class="rep">${esc(top?top.name:'—')}</td></tr>`;
   }).join('');
   $('ovbody').innerHTML=rows;
   document.querySelectorAll('#ovbody tr').forEach(tr=>tr.onclick=()=>{
@@ -434,22 +443,21 @@ function render(){
   );
   const order={'低':0,'中':1,'高':2};
   list.sort((a,b)=>{
-    if(state.sort==='name')return a.name.localeCompare(b.name,'en',{sensitivity:'base'});
     if(state.sort==='cat')return a.category.localeCompare(b.category,'zh-CN')||a.name.localeCompare(b.name,'en');
-    if(state.sort==='diff')return order[a.difficulty]-order[b.difficulty]||(b.stars||0)-(a.stars||0);
-    return (b.stars??-1)-(a.stars??-1);
+    if(state.sort==='diff')return order[a.difficulty]-order[b.difficulty]||a.name.localeCompare(b.name,'en');
+    if(state.sort==='app')return String(b.app_version).localeCompare(String(a.app_version),'en',{numeric:true,sensitivity:'base'})||a.name.localeCompare(b.name,'en');
+    return a.name.localeCompare(b.name,'en',{sensitivity:'base'});
   });
   $('result').innerHTML=`显示 <b>${list.length}</b> / ${DATA.length} 款`;
   $('grid').innerHTML = list.length?list.map(a=>{
     const dep=/deprecated/i.test(a.name+a.blurb);
-    const stars=a.stars==null?'<span>★ 暂无</span>':`<span class="hot">★ ${a.stars.toLocaleString()}</span>`;
     return `<article class="card ${selected.has(a.name)?'picked':''}">
       <div class="chead">
         <label class="pick"><input type="checkbox" class="pickbox" data-name="${esc(a.name)}" ${selected.has(a.name)?'checked':''}>候选</label>
         <h3>${esc(a.name)}</h3>
         <span class="pill ${a.source}">${a.source}</span>${dep?'<span class="pill deprecated">已弃用</span>':''}
       </div>
-      <div class="meta">${stars}<span>v${esc(a.version)}</span><span class="cat">${esc(a.category)}</span><span>难度 ${a.difficulty}</span><span>资源 ${a.resources}</span>${dups[a.name]>1?'<span>同名多版本</span>':''}</div>
+      <div class="meta"><span>应用 ${esc(a.app_version)}</span><span>插件 ${esc(a.plugin_version)}</span><span class="cat">${esc(a.category)}</span><span>难度 ${a.difficulty}</span><span>资源 ${a.resources}</span>${dups[a.name]>1?'<span>同名多版本</span>':''}</div>
       <p class="tagline">${esc(a.tagline)}</p>
       <p class="what">${esc(a.what_it_is)}</p>
       <ul class="features">${a.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
@@ -472,8 +480,8 @@ $('q').oninput=e=>{state.q=e.target.value.trim().toLowerCase();render()};
 ['source','diff','res','sort'].forEach(k=>$(k).onchange=e=>{state[k]=e.target.value;render()});
 $('clear').onclick=()=>{selected.clear();localStorage.setItem('nas-app-selected','[]');syncSel();render()};
 $('export').onclick=()=>{
-  const rows=[['名称','分类','来源','星标','版本','难度','资源','定位','适用场景','安装提示']];
-  DATA.filter(a=>selected.has(a.name)).forEach(a=>rows.push([a.name,a.category,a.source,a.stars??'',a.version,a.difficulty,a.resources,a.tagline,a.use_case,a.tips]));
+  const rows=[['名称','分类','来源','应用版本','插件版本','难度','资源','定位','适用场景','安装提示']];
+  DATA.filter(a=>selected.has(a.name)).forEach(a=>rows.push([a.name,a.category,a.source,a.app_version,a.plugin_version,a.difficulty,a.resources,a.tagline,a.use_case,a.tips]));
   const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download='候选应用清单.csv';a.click();URL.revokeObjectURL(url);

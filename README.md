@@ -20,20 +20,21 @@
 
 直接编辑 `raw_apps.txt` 后提交到 `main` 分支。GitHub Actions 会自动运行生成脚本，更新 `index.html`；无需手动执行任何命令。
 
-格式示例（星标可选）：
+当前格式（每 4 行一条，来源 / 名称 / 应用版本 (插件版本) / 英文简介）：
 
 ```
 community
 应用名称
-1234
-1.2.3
+26.12.0 (1.4.29)
 One-line English description.
 
-community
-没有星标的应用
-1.0.0
+stable
+另一个应用
+latest (2.1.17)
 Another English description.
 ```
+
+括号内为清单收录的插件版本，括号外为上游应用版本；生成脚本同时兼容旧的星标格式。
 
 ### 2. 新增应用
 
@@ -41,7 +42,7 @@ Another English description.
 
 之后补充中文详解即可，有两种方式：
 
-- **手工补充**：在 `data/translations.json` 中按现有格式增加一条，字段包括 `name`、`source`、`version`、`category`、`tagline`、`what_it_is`、`features`、`use_case`、`tips`、`difficulty`、`resources`。
+- **手工补充**：在 `data/translations.json` 中按现有格式增加一条，字段包括 `name`、`source`、`category`、`tagline`、`what_it_is`、`features`、`use_case`、`tips`、`difficulty`、`resources`（`source` 可留空，脚本会按名称匹配）。
 - **交给 AI 补充**：把更新后的 `raw_apps.txt` 发给 AI，让它生成新增应用的中文详解并追加到 `data/translations.json`。
 
 提交后自动化流程会重新生成页面。

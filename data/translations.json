@@ -2968,24 +2968,6 @@
     "resources": "轻"
   },
   {
-    "name": "Home Assistant (Deprecated)",
-    "source": "stable",
-    "version": "1.8.97",
-    "category": "智能家居与IoT",
-    "tagline": "本地优先的开源家居自动化平台",
-    "what_it_is": "Home Assistant 是开源家庭自动化平台，强调本地控制与隐私。它把不同品牌的智能设备统一接入，实现集中管理与自动化联动。",
-    "features": [
-      "本地优先运行，强调隐私与控制权",
-      "统一接入不同品牌的各类智能设备",
-      "支持自动化规则与多设备场景联动",
-      "拥有庞大的社区集成生态与插件资源"
-    ],
-    "use_case": "适合希望把家中智能设备统一管理、避免云依赖的家庭用户。",
-    "tips": "此条目标记为 Deprecated（已弃用）且 source 为 stable 官方稳定版，建议改用官方现行安装方式，具体以官方说明为准。",
-    "difficulty": "中",
-    "resources": "中"
-  },
-  {
     "name": "Homebox",
     "source": "community",
     "version": "1.1.22",
@@ -9157,7 +9139,7 @@
     "resources": "轻"
   },
   {
-    "name": "ihasmail",
+    "name": "ihasmail (Deprecated)",
     "source": "community",
     "version": "1.0.15",
     "category": "邮件与通讯",
@@ -9169,7 +9151,7 @@
       "无数据库设计，整体部署更为轻量"
     ],
     "use_case": "适合已使用Stalwart邮件服务器并想要Web邮箱的用户。典型场景是搭建轻量统一的邮件客户端入口。",
-    "tips": "需配合Stalwart邮件服务器与JMAP支持；输入blurb不完整，具体以官方说明为准。",
+    "tips": "该条目标记为 Deprecated（已弃用），建议寻找替代方案；需配合Stalwart邮件服务器与JMAP支持；输入blurb不完整，具体以官方说明为准。",
     "difficulty": "中",
     "resources": "轻"
   },
@@ -9699,5 +9681,707 @@
     "tips": "通常依赖GPU与充足显存，部署门槛较高，具体以官方说明为准。",
     "difficulty": "高",
     "resources": "重"
+  },
+  {
+    "name": "ArrowLoop",
+    "source": "",
+    "version": "",
+    "category": "存储与文件同步",
+    "tagline": "双向文件夹同步，运行前预览变更",
+    "what_it_is": "ArrowLoop 是一个双向文件夹同步工具，能在执行前列出所有变更供你确认。它设有安全阈值，当一次同步会删除超过一半已知文件时会主动停止，避免误删。",
+    "features": [
+      "支持两个文件夹之间的双向增量同步",
+      "在运行前列出每一项变更供用户确认",
+      "删除量超过已知文件一半时自动停止",
+      "适合以目录为单位的文件镜像同步"
+    ],
+    "use_case": "适合需要在两个目录或两台设备间保持文件一致、又担心误删的用户，用于个人文件镜像与目录同步。",
+    "tips": "首次使用前建议先做小样本试运行并核对变更清单；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "轻"
+  },
+  {
+    "name": "BackupZit",
+    "source": "",
+    "version": "",
+    "category": "备份与容灾",
+    "tagline": "自托管多平台备份服务器",
+    "what_it_is": "BackupZit 是一个自托管备份服务器，支持 Windows、Linux、macOS 主机，以及 Proxmox VE、VMware ESXi、Hyper-V 虚拟机、数据库和 NAS 等来源。它把多种环境的备份集中到自建服务器上统一管理。",
+    "features": [
+      "支持 Windows、Linux、macOS 主机备份",
+      "覆盖 Proxmox VE、ESXi、Hyper-V 虚拟机",
+      "支持数据库与 NAS 等数据源的备份",
+      "通过自托管服务器集中管理备份任务"
+    ],
+    "use_case": "适合拥有混合操作系统和虚拟化环境、希望自建集中备份中心的家庭实验室或中小团队。",
+    "tips": "需在客户端安装对应代理并配置与目标服务器的连接；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "中"
+  },
+  {
+    "name": "Big Bang Smugglers",
+    "source": "",
+    "version": "",
+    "category": "游戏服务",
+    "tagline": "自托管回合制太空贸易对战游戏",
+    "what_it_is": "Big Bang Smugglers 是 Protovision Games 出品的自托管回合制多人游戏，主题为太空贸易与战斗。它借鉴经典 BBS 门口游戏的风格，可部署在自己的服务器上供多人轮流参与。",
+    "features": [
+      "回合制多人玩法，支持异步轮流参与",
+      "以太空贸易与战斗为核心的游戏主题",
+      "借鉴经典 BBS 门口游戏的设计风格",
+      "自托管部署，玩家连接同一服务器"
+    ],
+    "use_case": "适合喜欢复古 BBS 游戏氛围、想与朋友组建长期回合制游戏服的玩家。",
+    "tips": "需开放相应端口供玩家连接，并留意多人回合状态的数据持久化；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "轻"
+  },
+  {
+    "name": "BombVault",
+    "source": "",
+    "version": "",
+    "category": "备份与容灾",
+    "tagline": "用 restic 备份容器与虚拟机",
+    "what_it_is": "BombVault 使用 restic 对 Docker 容器和 KVM/libvirt 虚拟机进行备份。它把容器与虚拟机的保护纳入可加密、可去重的统一备份流程。",
+    "features": [
+      "基于 restic 执行备份，支持加密与去重",
+      "面向 Docker 容器执行备份与恢复",
+      "支持 KVM/libvirt 虚拟机备份",
+      "可集中管理备份任务与历史版本记录"
+    ],
+    "use_case": "适合在 NAS 上运行 Docker 服务与虚拟机、希望用成熟工具统一保护工作负载的用户。",
+    "tips": "需准备 restic 备份仓库（本地或远端）并妥善保管仓库密码，访问 Docker 与虚拟机可能需要相应权限；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "中"
+  },
+  {
+    "name": "BookFetch",
+    "source": "",
+    "version": "",
+    "category": "电子书与漫画",
+    "tagline": "自托管授权电子书与音频下载器",
+    "what_it_is": "BookFetch 是一个自托管应用，用于下载经过授权的 EPUB、CBZ 和音频文件。它提供下载队列管理，并支持导出 EPUB 与音频文件。",
+    "features": [
+      "下载授权的 EPUB、CBZ 与音频文件",
+      "集中管理下载队列并跟踪任务进度",
+      "支持导出 EPUB 格式的电子书文件",
+      "支持将已下载的音频文件导出保存"
+    ],
+    "use_case": "适合从合法授权来源获取电子书、漫画与有声内容并集中管理的用户。",
+    "tips": "请仅用于下载已获授权的内容并确认来源合法；具体部署要求以官方说明为准。",
+    "difficulty": "低",
+    "resources": "轻"
+  },
+  {
+    "name": "BrowserBox",
+    "source": "",
+    "version": "",
+    "category": "安全与认证",
+    "tagline": "自托管远程浏览器隔离",
+    "what_it_is": "BrowserBox 是自托管的远程浏览器隔离方案。网页在你的 TrueNAS 上的 Chrome 中运行，只有页面画面流传输到用户设备，从而把浏览活动与终端隔离。",
+    "features": [
+      "网页在服务器端 Chrome 中运行",
+      "仅向用户设备传输页面画面视频流",
+      "实现网页浏览环境与用户终端的隔离",
+      "自托管部署，流量经过自有服务器"
+    ],
+    "use_case": "适合关注上网安全、希望把网页执行环境与个人设备隔离的用户或团队。",
+    "tips": "需在 TrueNAS 上运行 Chrome 环境并保证足够资源与网络带宽；具体部署要求以官方说明为准。",
+    "difficulty": "高",
+    "resources": "重"
+  },
+  {
+    "name": "CertKeeper",
+    "source": "",
+    "version": "",
+    "category": "安全与认证",
+    "tagline": "自动化签发并部署证书",
+    "what_it_is": "CertKeeper 通过 Cloudflare DNS 验证来签发 Let's Encrypt 证书，并通过 SSH 将证书安装到主机和设备上。它还负责自动续期与重新部署，降低证书过期风险。",
+    "features": [
+      "通过 Cloudflare DNS 验证签发证书",
+      "支持 Let's Encrypt 证书申请",
+      "通过 SSH 将证书部署到主机与设备",
+      "支持自动续期并重新部署到目标主机"
+    ],
+    "use_case": "适合拥有多台主机或网络设备、需要统一管理 HTTPS 证书生命周期的管理员。",
+    "tips": "需准备 Cloudflare API 令牌与 DNS 权限，并确保目标主机可通过 SSH 访问；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "轻"
+  },
+  {
+    "name": "CrowdSec Security Engine",
+    "source": "",
+    "version": "",
+    "category": "安全与认证",
+    "tagline": "开源轻量威胁检测与阻断引擎",
+    "what_it_is": "CrowdSec Security Engine 是一个开源轻量级安全引擎，用于检测并阻断恶意行为。它通过分析日志和 HTTP 请求识别攻击，并可联动封禁恶意来源。",
+    "features": [
+      "分析系统与应用日志以检测异常攻击",
+      "检查 HTTP 请求以识别恶意访问行为",
+      "检测到威胁后可自动阻断恶意来源",
+      "开源轻量，支持自托管部署与扩展"
+    ],
+    "use_case": "适合希望为公网服务增加入侵检测与自动封禁能力的自建服务运营者。",
+    "tips": "需配置日志来源与防护场景，阻断规则可能需配合防火墙或反向代理；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "中"
+  },
+  {
+    "name": "DroppedNeedle",
+    "source": "",
+    "version": "",
+    "category": "音乐与音频",
+    "tagline": "自托管点歌与音乐串流应用",
+    "what_it_is": "DroppedNeedle 是一个自托管的音乐点歌、曲库和串流应用。它兼容 Subsonic 与 Jellyfin API，便于接入已有的播放器客户端。",
+    "features": [
+      "支持用户在线提交音乐的点歌请求",
+      "集中管理与整理本地的音乐曲库资源",
+      "提供音乐资源的在线串流播放服务",
+      "兼容 Subsonic 与 Jellyfin API"
+    ],
+    "use_case": "适合想搭建私人点歌与音乐串流服务、并复用现有 Subsonic 或 Jellyfin 客户端的用户。",
+    "tips": "需准备音乐文件库并配置 API 访问凭据；具体部署要求以官方说明为准。",
+    "difficulty": "低",
+    "resources": "轻"
+  },
+  {
+    "name": "Fontego",
+    "source": "",
+    "version": "",
+    "category": "存储与文件同步",
+    "tagline": "带历史与权限的共享文件夹",
+    "what_it_is": "Fontego 提供带历史记录和权限管理的共享文件夹（工作区）。它让不同机器上的人以及他们的 AI 智能体在同一个文件集上协作。",
+    "features": [
+      "托管以共享文件夹形式呈现的工作区",
+      "保留工作区内文件的变更历史记录",
+      "提供面向不同协作者的访问权限管理",
+      "支持人与 AI 智能体在多机器间协作"
+    ],
+    "use_case": "适合需要在多台设备间、或与 AI 智能体共同编辑同一批文件的协作场景。",
+    "tips": "需为不同协作者配置权限并确认客户端的访问方式；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "中"
+  },
+  {
+    "name": "Harpia NVR",
+    "source": "",
+    "version": "",
+    "category": "智能家居与IoT",
+    "tagline": "自托管 RTSP 网络视频录像机",
+    "what_it_is": "Harpia NVR 是一个自托管的 RTSP 网络视频录像机，提供 PWA 摄像头墙和 DVR 风格回放。它还支持云台控制、审计日志、逐摄像头权限与双因素登录。",
+    "features": [
+      "接入 RTSP 摄像头并提供 PWA 画面墙",
+      "支持 DVR 风格的录像回放与时间轴检索",
+      "支持对摄像头进行 PTZ 云台控制",
+      "提供审计日志与逐摄像头访问权限",
+      "支持双因素登录与信息亭展示模式"
+    ],
+    "use_case": "适合想自建监控中心、集中查看与管理多路 IP 摄像头的家庭或小型场所。",
+    "tips": "需准备可访问的 RTSP 摄像头地址并规划录像存储容量；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "重"
+  },
+  {
+    "name": "Hawser",
+    "source": "",
+    "version": "",
+    "category": "开发工具与自动化",
+    "tagline": "远程管理本机 Docker 的代理",
+    "what_it_is": "Hawser 是一个代理程序，让远端的 Dockhand 服务器能够管理本系统的 Docker。它作为被管理端运行，接受来自 Dockhand 的管理指令。",
+    "features": [
+      "作为代理连接远端的 Dockhand 服务器",
+      "允许远端管理本系统的 Docker",
+      "便于从一处集中管理多台主机的容器",
+      "在被管理的主机上以轻量方式运行"
+    ],
+    "use_case": "适合已使用 Dockhand、希望从一处集中管理多台 Docker 主机的用户。",
+    "tips": "需先部署 Dockhand 服务端并配置两者之间的连接凭据与网络可达性；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "轻"
+  },
+  {
+    "name": "HealthSave Observatory",
+    "source": "",
+    "version": "",
+    "category": "家庭生活与健康",
+    "tagline": "自托管苹果健康数据看板",
+    "what_it_is": "HealthSave Observatory 是一个自托管服务器与网页仪表盘，用于接收 HealthSave iPhone 应用发送的 Apple Health 数据。数据保存在你自己的环境中，便于集中查看与分析。",
+    "features": [
+      "接收 HealthSave 应用上传的健康数据",
+      "兼容来自 Apple Health 的数据",
+      "提供网页仪表盘集中查看健康数据",
+      "数据自托管保存在自己的服务器上"
+    ],
+    "use_case": "注重健康数据隐私、希望自建看板长期查看 Apple Health 记录的用户。",
+    "tips": "需在 iPhone 上安装 HealthSave 并配置数据发送目标与网络可达性；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "轻"
+  },
+  {
+    "name": "Infisical",
+    "source": "",
+    "version": "",
+    "category": "安全与认证",
+    "tagline": "开源密钥与访问管理平台",
+    "what_it_is": "Infisical 是一个开源平台，用于安全管理密钥、证书、访问权限以及 AI 智能体。它把敏感凭据集中托管，帮助团队避免明文存储与泄露风险。",
+    "features": [
+      "集中存储与管理应用所需的敏感密钥",
+      "支持各类证书的统一管理与安全分发",
+      "提供面向团队与应用的细粒度访问控制",
+      "支持管理 AI 智能体所需的访问凭据",
+      "开源可自托管，便于团队私有化部署"
+    ],
+    "use_case": "适合团队或开发者需要统一管理配置密钥、证书与访问权限的场景。",
+    "tips": "建议启用加密与访问控制并妥善保管主密钥；具体部署要求以官方说明为准。",
+    "difficulty": "高",
+    "resources": "中"
+  },
+  {
+    "name": "Itemized",
+    "source": "",
+    "version": "",
+    "category": "家庭生活与健康",
+    "tagline": "自托管家庭物品与保质期管理",
+    "what_it_is": "Itemized 是一个自托管的家庭库存管理工具，支持保质期跟踪、条码扫描、推送通知和通用二维码标签打印。它帮助你掌握家中物品存量与到期情况。",
+    "features": [
+      "集中管理家庭中的物品与库存清单",
+      "跟踪各类物品的保质期与到期时间",
+      "支持通过条码扫描快速录入物品信息",
+      "提供推送通知提醒临期或过期物品",
+      "支持通用二维码标签的打印与批量输出"
+    ],
+    "use_case": "适合想管理食品、药品等家庭物品库存并及时收到过期提醒的家庭用户。",
+    "tips": "扫码与推送功能可能需配套移动端应用并授予相机与通知权限；具体部署要求以官方说明为准。",
+    "difficulty": "低",
+    "resources": "轻"
+  },
+  {
+    "name": "Kinopeer",
+    "source": "",
+    "version": "",
+    "category": "下载工具",
+    "tagline": "面向影视的 qBittorrent 界面",
+    "what_it_is": "Kinopeer 是一个围绕电影和电视剧设计的 qBittorrent 网页界面。你可以搜索片名、从 Prowlarr 找到的版本中选择，并在手机或电脑上跟踪下载进度。",
+    "features": [
+      "面向影视内容的 qBittorrent 界面",
+      "支持按电影与电视剧片名进行搜索",
+      "集成 Prowlarr 查找可下载版本",
+      "在手机或电脑上方便地跟踪下载进度"
+    ],
+    "use_case": "适合用 qBittorrent 下载影视、并已部署 Prowlarr 索引器的用户。",
+    "tips": "需先部署 qBittorrent 与 Prowlarr 并完成对接配置，下载内容请遵守当地法律法规；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "轻"
+  },
+  {
+    "name": "KnightLoader",
+    "source": "",
+    "version": "",
+    "category": "下载工具",
+    "tagline": "聚合多种来源的统一下载队列",
+    "what_it_is": "KnightLoader 把网盘主机、debrid 服务、种子、Usenet 和视频网站的下载整合到同一个队列中。你可以通过网页界面、浏览器扩展或手机添加任务。",
+    "features": [
+      "统一队列管理多种来源的下载任务",
+      "支持网盘主机与 debrid 服务下载",
+      "支持种子与 Usenet 等多种下载方式",
+      "支持从各类视频网站获取视频内容",
+      "通过网页、浏览器扩展或手机提交任务"
+    ],
+    "use_case": "适合需要从多种渠道集中管理下载任务、并希望随时随地添加任务的用户。",
+    "tips": "使用 debrid 等服务通常需要对应账号或 API 令牌，下载内容请遵守当地法律法规；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "中"
+  },
+  {
+    "name": "Kontolupe",
+    "source": "",
+    "version": "",
+    "category": "家庭生活与健康",
+    "tagline": "comdirect 账户与理财仪表盘",
+    "what_it_is": "Kontolupe 是面向 comdirect 银行账户和证券账户的自托管仪表盘。它提供预算、预测、订阅雷达和税务概览，帮助整理个人财务信息。",
+    "features": [
+      "汇总 comdirect 账户与证券账户信息",
+      "提供个人预算编制与支出执行跟踪",
+      "提供未来收支趋势与财务状况预测",
+      "订阅雷达帮助发现被遗忘的周期性支出",
+      "提供个人税务相关的概览与统计信息"
+    ],
+    "use_case": "使用 comdirect 银行、希望以自托管方式集中查看账户与理财状况的用户。",
+    "tips": "需提供 comdirect 账户访问凭据并注意凭据安全与隐私要求；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "轻"
+  },
+  {
+    "name": "Muxarr",
+    "source": "",
+    "version": "",
+    "category": "影音媒体",
+    "tagline": "无损移除多余音轨与字幕",
+    "what_it_is": "Muxarr 是一个用于清理媒体库的工具，可移除不需要的音轨和字幕轨道。整个过程不重新编码，因此保持原有画质并节省处理时间。",
+    "features": [
+      "批量移除媒体文件中不需要的音轨",
+      "移除媒体文件中不需要的字幕轨道",
+      "无需重新编码，完整保留原始画质",
+      "面向整个媒体库的批量清理与整理"
+    ],
+    "use_case": "媒体库中有多语言音轨或字幕、希望精简文件体积与整理资源的用户。",
+    "tips": "处理前建议备份原始文件，并确认容器格式支持所需的轨道操作；具体部署要求以官方说明为准。",
+    "difficulty": "低",
+    "resources": "轻"
+  },
+  {
+    "name": "NeoDesk",
+    "source": "",
+    "version": "",
+    "category": "网络与远程访问",
+    "tagline": "自托管 RustDesk 远程桌面服务器",
+    "what_it_is": "NeoDesk 是面向 RustDesk 和 NeoDesk 远程桌面客户端的自托管服务器。它把 ID 服务器、中继服务和网页控制台集成在单个容器中，便于快速搭建。",
+    "features": [
+      "兼容 RustDesk 与 NeoDesk 客户端",
+      "内置 ID 服务器用于设备发现与连接",
+      "内置中继服务器转发远程桌面连接",
+      "提供用于配置与管理的网页控制台",
+      "将多个组件集成在单个容器中部署"
+    ],
+    "use_case": "希望不依赖公共中继、自建远程桌面接入服务的个人或团队。",
+    "tips": "需开放客户端连接与中继所需端口，并为客户端配置自建服务器地址与密钥；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "轻"
+  },
+  {
+    "name": "Nexo Server",
+    "source": "",
+    "version": "",
+    "category": "网络与远程访问",
+    "tagline": "团队SSH访问网关，凭据加密不外发",
+    "what_it_is": "自托管的团队 SSH 访问网关，服务器凭据加密保存在服务端，从不直接交给用户。它按人员授予访问权限，便于集中管理和审计团队成员对服务器的登录。",
+    "features": [
+      "服务器凭据加密保存在服务端，用户不直接接触密码",
+      "可按人员或身份精细授予 SSH 登录访问权限",
+      "集中管理团队成员对服务器的登录入口",
+      "避免凭据在成员间分发导致的泄露风险"
+    ],
+    "use_case": "适合需要多人协作管理服务器的团队或运维小组，用于统一收敛 SSH 登录入口并控制权限分发。",
+    "tips": "部署时需注意网络可达性与账户权限配置；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "轻"
+  },
+  {
+    "name": "OrderRestro",
+    "source": "",
+    "version": "",
+    "category": "其他工具",
+    "tagline": "开源餐厅管理系统，涵盖点单到结账",
+    "what_it_is": "免费开源的餐厅管理系统，集成收银点单、厨房显示、桌台管理、预订、库存与结账等功能。帮助餐饮经营者在一个系统内完成前厅后厨的日常运营。",
+    "features": [
+      "集成收银点单与厨房显示，前后厨协同出餐",
+      "支持桌台管理与顾客预订的统筹安排",
+      "涵盖库存管理与账单结算等经营功能",
+      "开源免费可自托管，经营数据自行掌握"
+    ],
+    "use_case": "适合中小型餐厅、咖啡馆等餐饮经营者，用于统一前台点单、后厨出餐与账务管理。",
+    "tips": "涉及经营数据建议做好定期备份；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "中"
+  },
+  {
+    "name": "Parson",
+    "source": "",
+    "version": "",
+    "category": "音乐与音频",
+    "tagline": "本地优先的个人音乐收藏播放器",
+    "what_it_is": "本地优先的音乐应用，用于管理并播放你自己的音乐收藏。数据以本地为主，便于离线打理和欣赏个人曲库。",
+    "features": [
+      "本地优先，音乐文件与库数据由自己掌握",
+      "可集中管理并流畅播放个人的音乐收藏",
+      "支持离线使用，不依赖外部音乐服务"
+    ],
+    "use_case": "适合拥有自建音乐库、希望离线管理收藏的个人用户。",
+    "tips": "需准备本地音乐文件并确认支持的音频格式；具体部署要求以官方说明为准。",
+    "difficulty": "低",
+    "resources": "轻"
+  },
+  {
+    "name": "PassZit",
+    "source": "",
+    "version": "",
+    "category": "安全与认证",
+    "tagline": "自托管端到端加密密码管理器",
+    "what_it_is": "面向个人与团队的自托管密码管理器，采用端到端加密保护数据。它支持共享密码库，并提供主流浏览器扩展，便于日常填充与团队协作。",
+    "features": [
+      "端到端加密存储密码，服务端无法读取明文",
+      "支持团队共享密码库，方便协作使用",
+      "提供适用于 Chrome 与 Firefox 等主流浏览器的扩展",
+      "完全自托管，密码数据由自己掌控"
+    ],
+    "use_case": "适合重视隐私的个人或需要共享凭据的小团队，用于集中安全地管理账号密码。",
+    "tips": "务必妥善保管主密码或密钥，丢失后通常无法恢复；浏览器扩展需配置服务地址。具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "轻"
+  },
+  {
+    "name": "PixB",
+    "source": "",
+    "version": "",
+    "category": "存储与文件同步",
+    "tagline": "自托管文件库，支持多格式预览",
+    "what_it_is": "自托管的文件资料库，每个账户拥有独立的私有空间。它支持图片、视频、音频和 PDF 的在线预览，并可把文件整理为收藏合集。",
+    "features": [
+      "每个账户拥有独立的私有文件库空间",
+      "支持图片、视频、音频及 PDF 等多种格式在线预览",
+      "可通过合集方式整理归类各类文件资料"
+    ],
+    "use_case": "适合需要在 NAS 上集中存放并预览多种类型文件的个人或小团队。",
+    "tips": "大量媒体文件建议预留充足存储与内存；具体部署要求以官方说明为准。",
+    "difficulty": "低",
+    "resources": "中"
+  },
+  {
+    "name": "Playarr",
+    "source": "",
+    "version": "",
+    "category": "影音媒体",
+    "tagline": "聚合Plex与Sonarr等的影音仪表盘",
+    "what_it_is": "影音仪表盘，把 Plex、Sonarr、Radarr、TMDB 与下载客户端整合到同一界面。它提供浏览器内播放器，并支持同步观影派对。",
+    "features": [
+      "将 Plex、Sonarr、Radarr 与 TMDB 等服务统一聚合展示",
+      "对接下载客户端，集中查看下载任务状态",
+      "内置浏览器播放器，可直接在线观看",
+      "支持同步观影派对，与亲友一起观看"
+    ],
+    "use_case": "适合已搭建 Plex 等影音栈、希望统一管理并与亲友同步观影的用户。",
+    "tips": "需先部署 Plex、Sonarr、Radarr 等服务并配置相应 API 令牌；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "中"
+  },
+  {
+    "name": "Questarr",
+    "source": "",
+    "version": "",
+    "category": "游戏服务",
+    "tagline": "类Sonarr的游戏发现与下载管理器",
+    "what_it_is": "受 Sonarr、Radarr 启发的视频游戏管理器，可发现、跟踪并通过索引器和下载客户端获取游戏。帮助玩家以自动化方式维护自己的游戏库。",
+    "features": [
+      "通过索引器发现新游戏并持续跟踪更新",
+      "对接下载客户端自动获取游戏文件",
+      "提供类似 Sonarr 与 Radarr 的游戏库管理体验"
+    ],
+    "use_case": "适合习惯用 Sonarr/Radarr 管理媒体、并希望以相同方式维护游戏库的玩家。",
+    "tips": "需配置索引器与下载客户端；获取游戏请确保来源合法合规，具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "轻"
+  },
+  {
+    "name": "RMMZit",
+    "source": "",
+    "version": "",
+    "category": "系统监控与运维",
+    "tagline": "自托管远程监控与管理服务器",
+    "what_it_is": "面向 Windows 与 Linux 主机的自托管远程监控与管理服务。它提供资产清点、告警、远程桌面、脚本执行与补丁管理的能力。",
+    "features": [
+      "支持对 Windows 与 Linux 主机进行集中统一管理",
+      "设备资产清点与运行状态集中监控",
+      "提供告警通知与远程桌面接入能力",
+      "支持远程脚本执行与补丁分发管理"
+    ],
+    "use_case": "适合需要统一运维多台 Windows/Linux 设备的中小企业或个人实验室。",
+    "tips": "远程桌面与脚本执行涉及较高权限，建议限定可访问的网络与账号范围；具体部署要求以官方说明为准。",
+    "difficulty": "高",
+    "resources": "中"
+  },
+  {
+    "name": "Rave",
+    "source": "",
+    "version": "",
+    "category": "邮件与通讯",
+    "tagline": "自托管网页邮箱，聚合多个邮箱邮件",
+    "what_it_is": "自托管的网页邮箱，可把其他邮箱账户的邮件汇集到自己的收件箱。它提供邮件过滤和快速搜索，连附件内容也能一并检索。",
+    "features": [
+      "聚合多个邮箱账户邮件到统一收件箱",
+      "提供灵活的邮件过滤规则与整理功能",
+      "快速搜索，并可检索附件中的内容",
+      "自托管网页邮箱，数据由自己掌控"
+    ],
+    "use_case": "适合拥有多个邮箱、希望在一个界面集中收发与检索邮件的用户。",
+    "tips": "需通过 IMAP 等方式接入各邮箱账户并妥善保存凭据；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "中"
+  },
+  {
+    "name": "Termalin Connector",
+    "source": "",
+    "version": "",
+    "category": "网络与远程访问",
+    "tagline": "通过出站隧道连接Termalin的SSH客户端",
+    "what_it_is": "通过网络出站隧道，把本地网络与 SSH 客户端 Termalin 连接起来。它让 Termalin 访问内网中的 SSH 服务器、内部网站等资源，而无需开放入站端口。",
+    "features": [
+      "通过出站隧道建立连接，无需开放入站端口",
+      "让 Termalin 客户端访问内网中的 SSH 服务器等资源",
+      "可访问内部网站等未公开的内网资源"
+    ],
+    "use_case": "适合需要在 NAT 或防火墙后安全地把内网资源开放给 Termalin 客户端的用户。",
+    "tips": "需配合 Termalin 客户端并配置隧道相关凭据；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "轻"
+  },
+  {
+    "name": "WatchZit",
+    "source": "",
+    "version": "",
+    "category": "系统监控与运维",
+    "tagline": "自托管网络与基础设施监控服务",
+    "what_it_is": "自托管的网络与基础设施监控服务器，提供实时网络拓扑图。它支持 SNMP、Ping 与代理检查，并能配置告警、图表和仪表盘。",
+    "features": [
+      "提供实时网络拓扑图与网络地图展示",
+      "支持通过 SNMP、Ping 与 Agent 代理进行健康检查",
+      "提供告警通知与历史趋势数据图表",
+      "以可视化仪表盘汇总关键监控指标"
+    ],
+    "use_case": "适合需要监控网络设备与服务器运行状况的运维人员或家庭实验室用户。",
+    "tips": "SNMP 与 Agent 检查需在被监控设备上做相应配置；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "中"
+  },
+  {
+    "name": "nexdesign",
+    "source": "",
+    "version": "",
+    "category": "文档与办公",
+    "tagline": "自托管模板化图形设计工具",
+    "what_it_is": "自托管的在线设计工具，可基于大量模板制作海报、传单、卡片、幻灯片和动图。完成后可下载为图片、PDF、PowerPoint 等格式。",
+    "features": [
+      "提供上千种模板用于快速开始设计",
+      "支持海报、传单、卡片、幻灯片及动图制作",
+      "设计成果可导出为图片、PDF 或 PowerPoint 等格式文件",
+      "自托管使用，设计数据留在自己服务器"
+    ],
+    "use_case": "适合需要自行制作宣传物料或演示文稿、又不愿依赖在线设计服务的团队或个人。",
+    "tips": "导出 PowerPoint 等格式时建议核对字体与排版效果；具体部署要求以官方说明为准。",
+    "difficulty": "低",
+    "resources": "中"
+  },
+  {
+    "name": "nexfolk",
+    "source": "",
+    "version": "",
+    "category": "其他工具",
+    "tagline": "自托管家庭与小组通讯录",
+    "what_it_is": "面向家庭和小团体的自托管联系人应用。每人可拥有多本通讯录，并与成员共享为可读或可编辑，还提供生日视图等提醒。",
+    "features": [
+      "面向家庭与小团体的联系人集中管理",
+      "每人可拥有多本通讯录并分别维护",
+      "可按只读或可编辑权限与成员共享",
+      "提供生日查看与临近日期提醒功能"
+    ],
+    "use_case": "适合家庭或小型组织维护共享通讯录，方便成员查阅联系方式与生日。",
+    "tips": "共享权限建议按成员实际需要设置；具体部署要求以官方说明为准。",
+    "difficulty": "低",
+    "resources": "轻"
+  },
+  {
+    "name": "nexmark",
+    "source": "",
+    "version": "",
+    "category": "其他工具",
+    "tagline": "自托管链接收藏与网页变化监测",
+    "what_it_is": "自托管的链接收藏工具，可把网址收集到清单中，并在页面内容、价格或某个词发生变化、页面消失时通知你。它不使用 AI，并提供浏览器扩展方便收藏。",
+    "features": [
+      "以清单方式收集和整理感兴趣链接",
+      "监测网页内容、价格或关键词的变化",
+      "页面失效或内容消失时及时发出提醒",
+      "不依赖 AI 分析，并提供便捷的浏览器扩展"
+    ],
+    "use_case": "适合需要跟踪商品价格、网页更新或资料变动的用户，用作轻量的链接与变化监控。",
+    "tips": "监测频率过高可能增加目标站点负担，建议合理设置间隔；具体部署要求以官方说明为准。",
+    "difficulty": "低",
+    "resources": "轻"
+  },
+  {
+    "name": "nextrans",
+    "source": "",
+    "version": "",
+    "category": "存储与文件同步",
+    "tagline": "自托管临时文件传递与共享",
+    "what_it_is": "自托管的文件临时传递工具，可把文件放入会自动过期的抽屉中。它既能分享给站内账户，也能通过链接分享给访客，并配有邮箱用于文件相关通知。",
+    "features": [
+      "以自动过期的抽屉临时存放待传递文件",
+      "可分享给站内账户或通过链接给访客",
+      "内置邮箱用于接收文件传递相关通知",
+      "便于限时且可控地把文件交给他人"
+    ],
+    "use_case": "适合需要在自己服务器上限时、可控地把文件交给他人的个人或团队。",
+    "tips": "分享链接请注意设置合理的有效期与访问权限；具体部署要求以官方说明为准。",
+    "difficulty": "低",
+    "resources": "轻"
+  },
+  {
+    "name": "speicher.md",
+    "source": "",
+    "version": "",
+    "category": "文档与办公",
+    "tagline": "自托管Git文档平台，支持SSO与MCP",
+    "what_it_is": "自托管的文档平台，直接以 Git 仓库中的 Markdown 作为内容来源。它提供按文件夹的访问控制、单点登录（SSO），并内置 MCP 服务器。",
+    "features": [
+      "直接以 Git 仓库中的 Markdown 作为文档内容来源",
+      "支持按文件夹设置差异化的访问权限",
+      "提供单点登录（SSO），便于统一身份认证管理",
+      "内置 MCP 服务器，便于对接各类 AI 工具使用"
+    ],
+    "use_case": "适合习惯用 Git 管理文档、并需要细粒度权限与 AI 集成的团队。",
+    "tips": "需准备 Git 仓库并配置 SSO；启用 MCP 前请确认相关访问权限，具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "轻"
+  },
+  {
+    "name": "tspages",
+    "source": "",
+    "version": "",
+    "category": "开发工具与自动化",
+    "tagline": "面向Tailscale内网的静态站点托管",
+    "what_it_is": "轻量级的静态站点托管平台，专为 Tailscale 网络设计。站点可使用各自的 HTTPS tailnet 主机名对外提供访问，并自动处理证书等配置。",
+    "features": [
+      "专为 Tailscale 网络设计的轻量静态站点托管平台",
+      "可为每个站点分配独立的 HTTPS tailnet 主机名访问地址",
+      "自动配置 HTTPS 证书，省去证书手动维护工作"
+    ],
+    "use_case": "适合已在用 Tailscale、希望在内网快速发布静态页面的用户。",
+    "tips": "需先搭建 Tailscale 网络并准备相应接入凭据；具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "轻"
+  },
+  {
+    "name": "wallabag",
+    "source": "",
+    "version": "",
+    "category": "知识与笔记",
+    "tagline": "自托管稍后阅读与网页收藏工具",
+    "what_it_is": "可自托管的网页收藏与稍后阅读应用，用于保存文章并分类整理。方便你把想读的内容先存下来，之后随时阅读。",
+    "features": [
+      "保存感兴趣的网页与文章供稍后阅读",
+      "支持用标签与分类整理已保存的内容",
+      "自托管部署，已存内容可离线访问",
+      "可搭配浏览器扩展或手机应用快速收藏文章"
+    ],
+    "use_case": "适合希望自建稍后阅读清单、长期归档好文章的读者。",
+    "tips": "可配合浏览器扩展或手机 App 收藏文章；具体部署要求以官方说明为准。",
+    "difficulty": "低",
+    "resources": "轻"
+  },
+  {
+    "name": "zurg",
+    "source": "",
+    "version": "",
+    "category": "影音媒体",
+    "tagline": "将Real-Debrid媒体库映射为WebDAV",
+    "what_it_is": "把 Real-Debrid 媒体库以 WebDAV 文件夹的形式提供出来，让 Plex、Jellyfin、Emby 和 Infuse 像读取普通磁盘那样访问。便于把这些播放器接入在线媒体资源。",
+    "features": [
+      "把 Real-Debrid 媒体库以 WebDAV 文件夹的形式提供出来",
+      "可兼容 Plex、Jellyfin、Emby 与 Infuse 等主流媒体播放器直接使用",
+      "播放器可像读取本地磁盘一样访问资源"
+    ],
+    "use_case": "适合已有 Real-Debrid 账户、希望在常用播放器中直接浏览其媒体库的用户。",
+    "tips": "需自备 Real-Debrid 账户与 API 令牌；请确保通过合法合规的来源使用，具体部署要求以官方说明为准。",
+    "difficulty": "中",
+    "resources": "轻"
   }
 ]
